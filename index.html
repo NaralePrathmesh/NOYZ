@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOYZ — Fragrance Fueled by Feeling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://cdn.shopify.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=IBM+Plex+Mono:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@layer theme, base, page, forge-base, components, utilities;
+@layer page {
+:root{
+  --ink:#0e0e0e; --white:#ffffff; --bone:#f4f2ee; --stone:#e8e4dd; --grey:#6f6b66; --line:#e2ded7;
+  --blush:#f3dfe0; --accent:#b4513a;
+  --display:'Archivo',sans-serif; --sans:'DM Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.25,.8,.25,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--white);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:16px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{max-width:1440px;margin:0 auto;padding:0 40px}
+
+/* type */
+.display{font-family:var(--display);font-stretch:118%;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:.92}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.h2{font-family:var(--display);font-stretch:118%;font-weight:800;text-transform:uppercase;font-size:clamp(34px,4.2vw,64px);line-height:.95;letter-spacing:-.02em}
+.lead{color:var(--grey);line-height:1.65;font-size:17px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 30px;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s}
+.btn-dark{background:var(--ink);color:var(--white)}
+.btn-dark:hover{background:#2c2c2c}
+.btn-line{border:1px solid currentColor}
+.btn-line:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.btn-light{background:var(--white);color:var(--ink)}
+.btn-light:hover{background:var(--bone)}
+.btn svg{width:16px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.ulink{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid;padding-bottom:3px;transition:opacity .2s}
+.ulink:hover{opacity:.6}
+
+/* announcement */
+.announce{background:var(--ink);color:var(--white);height:40px;display:flex;align-items:center;justify-content:center;gap:48px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+.announce span{opacity:.9}
+.announce b{font-weight:500;color:#f0c7b8}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-color:var(--line)}
+.nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;height:78px;gap:40px}
+.logo{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:30px;letter-spacing:.04em}
+.menu{display:flex;gap:34px;justify-content:center;list-style:none}
+.menu > li{position:relative}
+.menu > li > a{font-size:14px;font-weight:500;padding:30px 0;position:relative}
+.menu > li > a::after{content:"";position:absolute;left:0;right:0;bottom:22px;height:1px;background:var(--ink);transform:scaleX(0);transition:transform .3s var(--ease)}
+.menu > li:hover > a::after{transform:scaleX(1)}
+.menu .new{font-family:var(--mono);font-size:9.5px;color:var(--accent);margin-left:4px;vertical-align:super}
+.mega{position:fixed;left:0;right:0;top:118px;background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.menu > li:hover .mega{opacity:1;visibility:visible}
+.mega-in{display:grid;grid-template-columns:repeat(3,1fr) 1.4fr 1.4fr;gap:40px;padding:40px}
+.mega h6{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;color:var(--grey);text-transform:uppercase;margin-bottom:16px}
+.mega ul{list-style:none;display:grid;gap:11px;font-size:15px}
+.mega ul a:hover{text-decoration:underline;text-underline-offset:4px}
+.mega-img{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--bone)}
+.mega-img img{width:100%;height:100%;object-fit:cover}
+.mega-img span{position:absolute;left:14px;bottom:12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--white);padding:6px 10px}
+.icons{display:flex;gap:6px;align-items:center}
+.icon{width:42px;height:42px;display:grid;place-items:center;position:relative;border-radius:50%;transition:background .2s}
+.icon:hover{background:var(--bone)}
+.icon svg{width:21px;height:21px}
+.count{position:absolute;top:5px;right:4px;min-width:16px;height:16px;border-radius:8px;background:var(--ink);color:#fff;font-size:10px;font-weight:600;display:grid;place-items:center}
+
+
+/* sections */
+section{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.head .mono{color:var(--grey);margin-bottom:16px;display:block}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* notes tiles */
+.notes{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.note{position:relative;display:block;overflow:hidden}
+.note .ph{aspect-ratio:3/4.3;overflow:hidden;background:var(--bone)}
+.note img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.note:hover img{transform:scale(1.05)}
+.note::after{content:"";position:absolute;left:10px;right:10px;bottom:10px;height:84px;background:var(--white);transition:background .35s var(--ease)}
+.note .row{position:absolute;left:26px;right:26px;bottom:52px;z-index:1;display:flex;justify-content:space-between;align-items:baseline}
+.note h3{font-family:var(--display);font-stretch:118%;font-weight:800;text-transform:uppercase;font-size:20px;transition:color .35s}
+.note .mono{color:var(--grey);font-size:11px;transition:color .35s}
+.note p{position:absolute;left:26px;right:26px;bottom:28px;z-index:1;font-family:var(--mono);font-size:10.5px;color:var(--grey);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .35s}
+.note:hover::after{background:var(--ink)}
+.note:hover h3{color:var(--white)}
+.note:hover .mono,.note:hover p{color:#bdb7ae}
+
+/* products */
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line)}
+.tab{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:0 0 14px;color:var(--grey);position:relative;transition:color .2s}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transition:transform .3s var(--ease)}
+.tab.on{color:var(--ink)}
+.tab.on::after{transform:scaleX(1)}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.card{position:relative;background:var(--white);border:1px solid var(--line);padding:10px;display:flex;flex-direction:column;transition:border-color .35s var(--ease),box-shadow .35s var(--ease)}
+.card:hover{border-color:var(--ink);box-shadow:0 24px 50px -30px rgba(0,0,0,.35)}
+.card.hide{display:none}
+.card{min-width:0}
+.buy{container:buy/inline-size;gap:10px}
+.price{white-space:nowrap;min-width:0}
+/* Only grow the add button into "Add to bag" when the row has room, so hovering never pushes the price or resizes the card */
+@container buy (max-width:239px){.card:hover .buy .add{gap:0;padding:0 13px}.card:hover .buy .add span{max-width:0}}
+/* a sale price shows two rupee amounts, so it needs a wider row before the label fits */
+@container buy (max-width:299px){.card:hover .buy.sale .add{gap:0;padding:0 13px}.card:hover .buy.sale .add span{max-width:0}}
+.media{position:relative;aspect-ratio:1/1.12;background:var(--tint,var(--bone));overflow:hidden}
+.media::before{content:"";position:absolute;left:50%;bottom:11%;width:46%;height:16px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(0,0,0,.22),transparent 70%);transition:width .5s var(--ease),opacity .5s}
+.media .pi{position:absolute;left:12%;right:12%;top:16%;bottom:12%;width:76%;height:72%;object-fit:contain;transition:transform .6s var(--ease),opacity .5s var(--ease)}
+.card:hover .media .pi{transform:translateY(-8px)}
+.card:hover .media::before{width:38%;opacity:.7}
+.media .alt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s var(--ease)}
+.media .meta{position:absolute;top:14px;left:16px;right:14px;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;transition:opacity .3s}
+.media .no{font-family:var(--mono);font-size:11px;letter-spacing:.06em}
+.media .notes-l{position:absolute;left:16px;top:38px;z-index:2;font-family:var(--mono);font-size:10px;line-height:1.55;letter-spacing:.06em;text-transform:uppercase;color:rgba(14,14,14,.7);transition:opacity .3s}
+.card:hover .alt{opacity:1}
+.card:hover .notes-l,.card:hover .media .no{opacity:0}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:var(--white);padding:5px 8px;border-radius:20px}
+.tag.sale{background:var(--ink);color:var(--white)}
+.wish{position:absolute;bottom:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;background:var(--white);display:grid;place-items:center;transition:transform .2s}
+.wish:hover{transform:scale(1.08)}
+.wish svg{width:17px;fill:none;stroke:var(--ink);stroke-width:1.6;transition:fill .2s}
+.wish.on svg{fill:var(--ink)}
+.body{padding:18px 8px 6px;display:flex;flex-direction:column;flex:1}
+.family{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.family i{width:9px;height:9px;border-radius:50%;background:var(--dot,#c9a27c);box-shadow:0 0 0 3px var(--tint,var(--bone))}
+.body h4{font-family:var(--display);font-stretch:112%;font-weight:700;text-transform:uppercase;font-size:17px;line-height:1.1;margin:10px 0 6px;letter-spacing:-.005em}
+.body .fmt{font-size:13.5px;color:var(--grey)}
+.rate{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--grey);margin-top:10px}
+.rate b{color:var(--ink);font-size:11px;letter-spacing:1px}
+.buy{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:18px;border-top:1px dashed var(--line);margin-top:18px}
+.price{font-family:var(--display);font-stretch:112%;font-weight:700;font-size:20px;display:flex;align-items:baseline;gap:8px}
+.price s{font-family:var(--sans);color:var(--grey);font-weight:400;font-size:13px}
+.price em{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.04em}
+.add{height:42px;min-width:42px;padding:0 13px;border-radius:21px;background:var(--ink);color:var(--white);display:inline-flex;align-items:center;gap:0;overflow:hidden;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;transition:gap .35s var(--ease),padding .35s var(--ease),background .2s}
+.add svg{width:16px;height:16px;flex:none}
+.add span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .35s var(--ease)}
+.card:hover .add{gap:8px;padding:0 18px}
+.card:hover .add span{max-width:120px}
+.add:hover{background:var(--accent)}
+.add.done{background:#2f6b4f}
+
+/* feature (mylk) */
+.feature{display:grid;grid-template-columns:1.1fr 1fr;background:var(--ink);color:var(--white)}
+.feature-media{position:relative;min-height:680px;overflow:hidden}
+.feature-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feature-copy{padding:90px max(40px,calc((100vw - 1440px)/2 + 40px)) 90px 80px;display:flex;flex-direction:column;justify-content:center}
+.feature .mono{color:#a9a39b}
+.feature h2{font-size:clamp(40px,5vw,80px);margin:22px 0 26px}
+.feature .lead{color:#b9b3ab;max-width:470px}
+.specs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #2e2e2e;margin:40px 0}
+.specs div{padding:20px 0;border-bottom:1px solid #2e2e2e}
+.specs div:nth-child(odd){padding-right:20px;border-right:1px solid #2e2e2e}
+.specs div:nth-child(even){padding-left:24px}
+.specs b{display:block;font-family:var(--display);font-stretch:118%;font-weight:700;font-size:22px;text-transform:uppercase}
+.specs span{font-family:var(--mono);font-size:11px;color:#8d877f;letter-spacing:.06em;text-transform:uppercase}
+.trio{display:flex;gap:10px;margin-bottom:34px}
+.trio a{flex:1;border:1px solid #2e2e2e;padding:14px;display:flex;gap:12px;align-items:center;transition:border-color .2s}
+.trio a:hover{border-color:#777}
+.trio img{width:44px;height:44px;object-fit:contain}
+.trio b{display:block;font-size:14px}
+.trio small{font-family:var(--mono);font-size:10.5px;color:#8d877f;text-transform:uppercase}
+
+/* scent library */
+.library{display:grid;grid-template-columns:1.25fr 1fr;gap:70px;align-items:start}
+.scents{border-top:1px solid var(--ink)}
+.scent{display:grid;grid-template-columns:44px 1fr 1.3fr auto;align-items:center;gap:20px;padding:24px 0;border-bottom:1px solid var(--line);transition:padding .35s var(--ease)}
+.scent:hover,.scent.on{padding-left:12px}
+.scent .n{font-family:var(--mono);font-size:12px;color:var(--grey)}
+.scent h3{font-family:var(--display);font-stretch:118%;font-weight:800;text-transform:uppercase;font-size:clamp(20px,2.1vw,30px);letter-spacing:-.01em;white-space:nowrap;transition:color .3s}
+.scent:not(.on) h3{color:#b9b4ad}
+.scent .nt{font-family:var(--mono);font-size:12px;color:var(--grey);line-height:1.6}
+.scent .fam{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);padding:6px 10px;white-space:nowrap}
+.preview{position:sticky;top:120px;aspect-ratio:4/5;background:var(--bone);overflow:hidden}
+.preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s var(--ease)}
+.preview img.on{opacity:1}
+.preview .cap{position:absolute;left:18px;bottom:18px;right:18px;display:flex;justify-content:space-between;align-items:center;background:var(--white);padding:14px 18px;z-index:2}
+.preview .cap b{font-size:15px}
+.preview .cap span{font-family:var(--mono);font-size:11px;color:var(--grey)}
+
+/* discovery banner */
+.discovery{position:relative;min-height:560px;display:flex;align-items:center;overflow:hidden;color:var(--white)}
+.discovery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.discovery::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.55) 45%,rgba(0,0,0,.1) 80%)}
+.discovery .wrap{position:relative;z-index:1;width:100%}
+.discovery h2{font-size:clamp(40px,5.4vw,86px);margin:20px 0 22px}
+.discovery p{max-width:420px;line-height:1.65;color:#e4e0da;margin-bottom:34px}
+.discovery .price-big{font-family:var(--mono);font-size:13px;letter-spacing:.06em;margin-left:18px;opacity:.85}
+
+/* quiz */
+.quiz{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.quiz-box{border:1px solid var(--ink);padding:44px;min-height:420px;display:flex;flex-direction:column}
+.q-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+.q-bar{height:2px;background:var(--line);margin:16px 0 34px}
+.q-bar i{display:block;height:100%;background:var(--ink);transition:width .4s var(--ease)}
+.q-q{font-family:var(--display);font-stretch:118%;font-weight:700;text-transform:uppercase;font-size:28px;line-height:1.05;margin-bottom:26px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{border:1px solid var(--line);padding:18px;text-align:left;font-size:15px;transition:border-color .2s,background .2s}
+.opt:hover{border-color:var(--ink);background:var(--bone)}
+.opt small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--grey);text-transform:uppercase;margin-bottom:6px;letter-spacing:.06em}
+.q-res{display:grid;grid-template-columns:160px 1fr;gap:28px;align-items:center;flex:1}
+.q-res img{width:160px;height:200px;object-fit:contain;background:var(--bone)}
+.q-res h3{font-family:var(--display);font-stretch:118%;font-weight:800;text-transform:uppercase;font-size:36px;margin:8px 0}
+.q-res p{color:var(--grey);line-height:1.6;margin-bottom:22px}
+.q-res .btns{display:flex;gap:10px;flex-wrap:wrap}
+.q-res .btn{height:46px;padding:0 22px}
+
+/* community */
+.ugc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.post{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bone);color:#fff;display:block}
+.post > img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.post:hover > img{transform:scale(1.04)}
+.post::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55))}
+.post .who{position:absolute;left:16px;bottom:16px;right:16px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end}
+.post .who b{font-family:var(--mono);font-size:12px;font-weight:500}
+.post .who span{font-size:13px;max-width:70%;line-height:1.35;display:block;margin-top:4px}
+.post .shopit{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;background:#fff;color:var(--ink);padding:7px 10px;white-space:nowrap}
+
+/* values */
+.values{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.value{padding:34px 28px;border-right:1px solid var(--line)}
+.value:last-child{border-right:0}
+.value svg{width:26px;height:26px;margin-bottom:18px}
+.value b{display:block;font-family:var(--display);font-stretch:118%;font-weight:700;text-transform:uppercase;font-size:17px;margin-bottom:8px}
+.value p{font-size:14px;color:var(--grey);line-height:1.55}
+
+/* newsletter */
+.news{background:var(--blush);padding:90px 0}
+.news-in{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.news form{display:flex;border-bottom:1px solid var(--ink)}
+.news input{flex:1;border:0;background:none;font:inherit;font-size:17px;padding:16px 0;outline:none}
+.news input::placeholder{color:#8b7f7f}
+.news button{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.news small{display:block;margin-top:14px;font-size:13px;color:#6d6262}
+
+/* footer */
+footer{background:var(--ink);color:#a7a29b;padding:80px 0 30px}
+.foot{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:40px}
+footer h5{font-family:var(--mono);font-size:11px;font-weight:500;color:#fff;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}
+footer ul{list-style:none;display:grid;gap:11px;font-size:14px}
+footer a:hover{color:#fff}
+.social{display:flex;gap:16px;margin-top:22px;font-family:var(--mono);font-size:12px;text-transform:uppercase}
+.wordmark{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(90px,21vw,330px);line-height:.8;color:#fff;letter-spacing:.02em;margin:80px 0 30px;text-align:center}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;border-top:1px solid #2a2a2a;padding-top:22px}
+
+/* toast + mobile */
+.toast{position:fixed;right:24px;bottom:24px;z-index:100;background:var(--ink);color:#fff;padding:16px 20px;display:flex;gap:14px;align-items:center;font-size:14px;transform:translateY(20px);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease)}
+.toast.show{opacity:1;transform:none}
+.toast img{width:42px;height:42px;object-fit:contain;background:#fff}
+.mbar{display:none}
+
+/* =========================================================
+   v3 — modern buttons & cards
+   ========================================================= */
+/* buttons: pill + arrow chip, colour floods from the chip on hover */
+.btn{position:relative;isolation:isolate;overflow:hidden;height:58px;padding:0 30px;border-radius:999px;gap:18px;
+  font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;--fill:#fff;--chip:#fff;--chipInk:var(--ink);--hoverInk:var(--ink)}
+.btn:has(svg){padding:0 8px 0 28px}
+.btn svg{width:42px;height:42px;padding:13px;border-radius:50%;background:var(--chip);color:var(--chipInk);transition:transform .45s var(--ease),background .45s,color .45s}
+.btn::before{content:"";position:absolute;z-index:-1;right:8px;top:50%;width:42px;height:42px;margin-top:-21px;border-radius:50%;background:var(--fill);transform:scale(0);transition:transform .6s var(--ease)}
+.btn:hover::before{transform:scale(9)}
+.btn:hover{color:var(--hoverInk)}
+.btn:hover svg{transform:rotate(-45deg);background:var(--chipInk);color:var(--chip)}
+.btn-dark{background:var(--ink);color:#fff;--fill:#fff;--chip:#fff;--chipInk:var(--ink);--hoverInk:var(--ink);border:1px solid var(--ink)}
+.btn-dark:hover{background:var(--ink)}
+.btn-line{background:transparent;border:1px solid var(--ink);color:var(--ink);--fill:var(--ink);--chip:var(--ink);--chipInk:#fff;--hoverInk:#fff}
+.btn-line:hover{background:transparent;border-color:var(--ink)}
+.btn-line:not(:has(svg))::before{right:50%;margin-right:-21px}
+.btn-light{background:#fff;color:var(--ink);--fill:var(--ink);--chip:var(--ink);--chipInk:#fff;--hoverInk:#fff}
+.btn-light:hover{background:#fff}
+.feature .btn-light,.discovery .btn-light{--fill:#e9d3c2;--hoverInk:var(--ink);--chip:var(--ink);--chipInk:#fff}
+.q-res .btn{height:50px;padding:0 22px}
+.q-res .btn:has(svg){padding:0 6px 0 22px}
+.ulink{border:0;padding:0;display:inline-flex;align-items:center;gap:10px}
+.ulink::after{content:"→";width:34px;height:34px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font-family:var(--sans);transition:transform .4s var(--ease),background .3s,color .3s}
+.ulink:hover{opacity:1}
+.ulink:hover::after{background:var(--ink);color:#fff;transform:rotate(-45deg)}
+
+/* filter tabs → segmented pill */
+.tabs{border:0;background:var(--bone);padding:5px;border-radius:999px;gap:2px}
+.tab{padding:11px 18px;border-radius:999px;transition:background .3s,color .3s}
+.tab::after{display:none}
+.tab.on{background:var(--ink);color:#fff}
+.tab:not(.on):hover{color:var(--ink);background:#fff}
+
+/* product card: tinted shell + arch window + pill buy bar */
+#grid{gap:20px}
+.card{background:var(--tint,var(--bone));border:0;border-radius:30px;padding:12px;box-shadow:none;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -34px rgba(60,40,20,.45);border:0}
+.card .media{aspect-ratio:1/1.08;border-radius:999px 999px 22px 22px;background:radial-gradient(120% 80% at 50% 38%,rgba(255,255,255,.95) 0,rgba(255,255,255,.55) 45%,rgba(255,255,255,.15) 80%)}
+.card .media::before{bottom:13%;background:radial-gradient(ellipse,rgba(60,40,20,.28),transparent 70%)}
+.card .media .pi{top:18%;bottom:14%;height:68%}
+.card .media .alt{border-radius:inherit}
+.card .top{position:absolute;top:22px;left:24px;right:24px;z-index:3;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.card .no{font-family:var(--mono);font-size:11px;letter-spacing:.06em;background:rgba(255,255,255,.7);backdrop-filter:blur(6px);padding:5px 9px;border-radius:999px}
+.card .tag{border-radius:999px;padding:6px 10px;background:#fff}
+.card .tag.sale{background:var(--accent);color:#fff}
+.card .body{padding:18px 10px 4px}
+.card .family{font-size:10px}
+.card .family i{box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+.card .body h4{font-size:21px;margin:10px 0 4px}
+.card .sub2{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--grey)}
+.card .sub2 b{color:var(--ink);font-weight:600}
+.card .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.card .chips span{font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid rgba(14,14,14,.14);background:rgba(255,255,255,.35)}
+.card .buy{border:0;margin-top:18px;padding:6px 6px 6px 20px;background:#fff;border-radius:999px}
+.card .price{font-size:19px}
+.card .add{height:44px;min-width:44px;border-radius:999px}
+.card .fav{position:absolute;z-index:3;top:62px;right:22px;width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .25s var(--ease)}
+.card .fav:hover{transform:scale(1.1)}
+.card .fav svg{width:16px;fill:none;stroke:var(--ink);stroke-width:1.7}
+.card .fav.on svg{fill:var(--accent);stroke:var(--accent)}
+
+/* note tiles: rounded, glass label, rotating arrow */
+.notes{gap:16px}
+.note{border-radius:26px}
+.note .ph{border-radius:26px}
+.note::after{left:12px;right:12px;bottom:12px;height:86px;border-radius:18px;background:rgba(255,255,255,.78);backdrop-filter:blur(14px) saturate(1.3)}
+.note::before{content:"";position:absolute;z-index:2;top:14px;right:14px;width:42px;height:42px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e0e0e' stroke-width='1.8'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .45s var(--ease),background-color .3s}
+.note:hover::before{transform:rotate(45deg);background-color:var(--blush)}
+.note .row{left:28px;right:28px;bottom:50px}
+.note p{left:28px;right:28px;bottom:27px}
+.note:hover::after{background:rgba(14,14,14,.88)}
+
+/* other surfaces, rounded to match */
+.mega-img{border-radius:18px}.mega-img span{border-radius:999px}
+.trio a{border-radius:18px}
+.preview{border-radius:30px}.preview .cap{border-radius:18px}
+.scent .fam{border-radius:999px}
+.discovery{margin:0 20px;border-radius:36px}
+.quiz-box{border:0;background:var(--bone);border-radius:32px}
+.opt{border-radius:18px;background:#fff;border-color:transparent}
+.opt:hover{background:#fff;border-color:var(--ink)}
+.q-res img{border-radius:20px;background:#fff}
+.post{border-radius:26px}
+.post .shopit{border-radius:999px}
+.news{margin:0 20px;border-radius:36px}
+.news form{border:1px solid var(--ink);border-radius:999px;padding:6px 6px 6px 24px;background:#fff}
+.news button{background:var(--ink);color:#fff;border-radius:999px;padding:0 22px}
+.toast{border-radius:18px}.toast img{border-radius:10px}
+.announce b{color:#f3b9a4}
+
+@media (max-width:1100px){
+  .notes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -40px;padding:0 40px;scroll-padding:0 40px}.notes::-webkit-scrollbar{display:none}.notes .note{flex:0 0 calc((100% - 32px)/3.15);scroll-snap-align:start}
+  #grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ugc{grid-template-columns:repeat(2,1fr)}
+  .values{grid-template-columns:1fr 1fr}.value:nth-child(2){border-right:0}.value:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .foot{grid-template-columns:1fr 1fr 1fr}
+  .feature-copy{padding:70px 40px}
+}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .menu,.announce span:nth-child(n+2){display:none}
+  .nav{grid-template-columns:1fr auto;height:64px}
+  .feature,.library,.quiz,.news-in{grid-template-columns:1fr}
+  .feature-media{min-height:420px}
+  .feature-copy{padding:60px 20px}
+  .preview{display:none}
+  .scent{grid-template-columns:32px 1fr auto}.scent .nt{grid-column:2/4}
+  #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+  .add{opacity:1;transform:none;height:40px}
+  .notes{margin:0 -20px;padding:0 20px;scroll-padding:0 20px}.notes .note{flex-basis:calc((100% - 16px)/1.6)}.note h3{font-size:17px}.note .row{left:24px;right:24px;gap:8px}.note p{left:24px;right:24px}
+  .opts{grid-template-columns:1fr}
+  .q-res{grid-template-columns:1fr}
+  .values{grid-template-columns:1fr}.value{border-right:0;border-bottom:1px solid var(--line)}
+  .foot{grid-template-columns:1fr 1fr}
+  section{padding:76px 0}
+  .quiz-box{padding:28px}
+  .mbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+  .mbar a{display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--mono);font-size:10px;text-transform:uppercase}
+  .mbar svg{width:20px;height:20px}
+  footer{padding-bottom:100px}
+  .toast{left:16px;right:16px;bottom:84px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Forge hero mount: holds the space and colour until React paints */
+#forge-hero{min-height:calc(100svh - 118px);background:#E8F2EC}
+}
+</style>
+</head>
+<body>
+
+<div class="announce">
+  <span><b>Holiday</b> — gift sets up to 40% off</span>
+  <span>Free croc wallet on orders ₹7,499+</span>
+  <span>Free shipping on orders ₹1,999+</span>
+</div>
+
+<header id="header">
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="NOYZ home">NOYZ</a>
+    <ul class="menu">
+      <li><a href="#shop">Shop</a>
+        <div class="mega"><div class="wrap mega-in">
+          <div><h6>Shop</h6><ul><li><a href="#">Shop All</a></li><li><a href="#">Bestsellers</a></li><li><a href="#">Mylk de Parfum</a></li><li><a href="#">Only Human</a></li><li><a href="#">Loose Ends</a></li><li><a href="#">Candles</a></li></ul></div>
+          <div><h6>By Scent</h6><ul><li><a href="#">Only Human</a></li><li><a href="#">Unmute</a></li><li><a href="#">Detour</a></li><li><a href="#">Rinse Cycle</a></li><li><a href="#">Loose Ends</a></li><li><a href="#">Sh**ty Day</a></li></ul></div>
+          <div><h6>By Format</h6><ul><li><a href="#">Mylk de Parfum</a></li><li><a href="#">Eau de Parfum</a></li><li><a href="#">Solid Fragrance</a></li><li><a href="#">Hair + Body Mist</a></li><li><a href="#">Travel Size</a></li></ul></div>
+          <a href="#mylk" class="mega-img"><img src="https://cdn.shopify.com/s/files/1/0792/5160/3739/files/MYLK_MINI_03.jpg?v=1782860264&width=600" alt="Mylk de Parfum"><span>Mylk de Parfum →</span></a>
+          <a href="#discovery" class="mega-img"><img src="https://cdn.shopify.com/s/files/1/0792/5160/3739/files/PDP_Kit_02.jpg?v=1794961604&width=600" alt="Best Sellers Kit"><span>Discovery Kit →</span></a>
+        </div></div>
+      </li>
+      <li><a href="#mylk">Mylk de Parfum<span class="new">New</span></a></li>
+      <li><a href="#library">Scents</a></li>
+      <li><a href="#discovery">Gifts</a></li>
+      <li><a href="#quiz">Scent Quiz</a></li>
+      <li><a href="#story">Our Story</a></li>
+    </ul>
+    <div class="icons">
+      <button class="icon" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="icon" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+      <button class="icon" aria-label="Bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="count" id="count">0</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO: Forge (React), mounted by src/main.tsx -->
+<div id="forge-hero"></div>
+
+<!-- SHOP BY NOTES -->
+<section id="moods">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="mono">01 — Shop by notes</span><h2 class="h2">Pick a mood,<br>not a gender.</h2></div>
+      <a href="#" class="ulink">Shop all scents</a>
+    </div>
+    <div class="notes">
+      <a href="#shop" data-m="gourmand" class="note reveal"><div class="ph"><img src="https://cdn.shopify.com/s/files/1/0792/5160/3739/files/Only_Human_PDP_2.jpg?v=1794539343&width=700" alt="Gourmand notes" loading="lazy"></div><div class="row"><h3>Gourmand</h3><span class="mono">12</span></div><p>Vanilla bean / Ambroxan / Cedar</p></a>
+      <a href="#shop" data-m="floral" class="note reveal"><div class="ph"><img src="https://cdn.shopify.com/s/files/1/0792/5160/3739/files/PDP_Detour.jpg?v=1794541199&width=700" alt="Floral notes" loading="lazy"></div><div class="row"><h3>Floral</h3><span class="mono">08</span></div><p>Gardenia / Apple blossom / Musk</p></a>
+      <a href="#shop" data-m="amber" class="note reveal"><div class="ph"><img src="https://cdn.shopify.com/s/files/1/0792/5160/3739/files/Loose_Ends_PDP_2.jpg?v=1794538293&width=700" alt="Amber notes" loading="lazy"></div><div class="row"><h3>Amber</h3><span class="mono">06</span></div><p>Cognac / Bold amber / Black sugar</p></a>
+      <a href="#shop" data-m="fresh" class="note reveal"><div class="ph"><img src="https://cdn.shopify.com/s/files/1/0792/5160/3739/files/PDP_RinseCycle_02.jpg?v=1794860888&width=700" alt="Fresh notes" loading="lazy"></div><div class="row"><h3>Fresh</h3><span class="mono">07</span></div><p>Guava / Anjou pear / Sandalwood</p></a>
+      <a href="#shop" data-m="candles" class="note reveal"><div class="ph"><img src="https://cdn.shopify.com/s/files/1/0792/5160/3739/files/OHCandle1_1.jpg?v=1791911389&width=700" alt="Candles" loading="lazy"></div><div class="row"><h3>Candles</h3><span class="mono">New</span></div><p>Amber / Gourmand / Musk</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- BESTSELLERS -->
+<section id="shop" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="mono">02 — The lineup</span><h2 class="h2">Bestsellers</h2></div>
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-f="all">All</button>
+        <button class="tab" data-f="mylk">Mylk de Parfum</button>
+        <button class="tab" data-f="edp">Eau de Parfum</button>
+        <button class="tab" data-f="gift">Gift Sets</button>
+      </div>
+    </div>
+    <div class="grid reveal" id="grid"></div>
+    <div style="text-align:center;margin-top:56px"><a href="#" class="btn btn-line">View all products</a></div>
+  </div>
+</section>
+
+<!-- MYLK FEATURE -->
+<section class="feature" id="mylk" style="padding:0">
+  <div class="feature-media"><img src="https://cdn.shopify.com/s/files/1/0792/5160/3739/files/MYLK_MINI_03.jpg?v=1782860264&width=1600" alt="NOYZ Mylk de Parfum bottles" loading="lazy"></div>
+  <div class="feature-copy reveal">
+    <span class="mono">03 — Introducing</span>
+    <h2 class="display">Mylk de<br>Parfum</h2>
+    <p class="lead">Same NOYZ scents in a creamy, alcohol-free texture. It hydrates as it wears, sits close to the skin, and lasts all day without the sting.</p>
+    <div class="specs">
+      <div><b>Alcohol-free</b><span>Gentle on skin</span></div>
+      <div><b>Hydrating</b><span>Milk texture</span></div>
+      <div><b>Skin-close</b><span>Soft sillage</span></div>
+      <div><b>150 ml</b><span>₹8,299 · Minis ₹3,999</span></div>
+    </div>
+    <div class="trio">
+      <a href="#"><img src="https://cdn.shopify.com/s/files/1/0792/5160/3739/files/PDP_Mylk_OH.png?v=1795027212&width=120" alt=""><div><b>Only Human</b><small>Gourmand</small></div></a>
+      <a href="#"><img src="https://cdn.shopify.com/s/files/1/0792/5160/3739/files/PDP_Mylk_unmute.png?v=1795027212&width=120" alt=""><div><b>Unmute</b><small>Vanilla</small></div></a>
+      <a href="#"><img src="https://cdn.shopify.com/s/files/1/0792/5160/3739/files/PDP_Mylk_detour.png?v=1795027212&width=120" alt=""><div><b>Detour</b><small>Floral</small></div></a>
+    </div>
+    <div><a href="#" class="btn btn-light">Shop the collection <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<!-- SCENT LIBRARY -->
+<section id="library">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="mono">04 — Scent library</span><h2 class="h2">Every scent,<br>one feeling each.</h2></div>
+      <p class="lead" style="max-width:380px">Hover a scent to see its notes. Every NOYZ fragrance is unisex and layerable.</p>
+    </div>
+    <div class="library">
+      <div class="scents reveal" id="scents"></div>
+      <div class="preview reveal" id="preview"><div class="cap"><b id="pvName">Only Human</b><span id="pvPrice">From ₹3,699</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCOVERY -->
+<section class="discovery" id="discovery">
+  <img src="https://cdn.shopify.com/s/files/1/0792/5160/3739/files/PDP_Kit_02.jpg?v=1794961604&width=2000" alt="NOYZ Best Sellers Kit vials" loading="lazy">
+  <div class="wrap reveal">
+    <span class="mono">05 — Not sure yet?</span>
+    <h2 class="display">Try them all<br>before you commit.</h2>
+    <p>The Best Sellers Kit: five 5ml vials across gourmand, amber and floral. Wear each for a day — then go full size.</p>
+    <a href="#" class="btn btn-light">Shop the kit</a><span class="price-big">₹5,999 · Free shipping</span>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="wrap quiz">
+    <div class="reveal">
+      <span class="mono" style="color:var(--grey)">06 — Scent quiz</span>
+      <h2 class="h2" style="margin:16px 0 22px">Find your<br>signature in<br>60 seconds.</h2>
+      <p class="lead" style="max-width:420px">Three quick questions about how you live — no fragrance jargon. We'll match you with the NOYZ scent that fits.</p>
+    </div>
+    <div class="quiz-box reveal" id="quizBox"></div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="mono">07 — Community</span><h2 class="h2">@noyz_official</h2></div>
+      <a href="#" class="ulink">Follow on Instagram</a>
+    </div>
+    <div class="ugc reveal">
+      <a href="#" class="post"><img src="https://cdn.shopify.com/s/files/1/0792/5160/3739/files/GourmandPaid_02_05f34ff0-9f2a-413c-b982-1a9f9d4a7c8f.jpg?v=1794859296&width=700" alt="" loading="lazy"><div class="who"><div><b>@maya.wears</b><span>My everyday compliment magnet.</span></div><span class="shopit">Shop</span></div></a>
+      <a href="#" class="post"><img src="https://cdn.shopify.com/s/files/1/0792/5160/3739/files/PDP_Unmute.jpg?v=1794541689&width=700" alt="" loading="lazy"><div class="who"><div><b>@jules.lab</b><span>Unmute over Only Human. Trust me.</span></div><span class="shopit">Shop</span></div></a>
+      <a href="#" class="post"><img src="https://cdn.shopify.com/s/files/1/0792/5160/3739/files/PDP_LooseEnds_9_1.jpg?v=1791963695&width=700" alt="" loading="lazy"><div class="who"><div><b>@theo.smells</b><span>Loose Ends = cozy amber season.</span></div><span class="shopit">Shop</span></div></a>
+      <a href="#" class="post"><img src="https://cdn.shopify.com/s/files/1/0792/5160/3739/files/h_B_PDP_2000_NOYZ_HB_0306.jpg?v=1753477804&width=700" alt="" loading="lazy"><div class="who"><div><b>@sam.daily</b><span>Juicy Chaos mist, all summer long.</span></div><span class="shopit">Shop</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section id="story" style="padding-top:0">
+  <div class="wrap">
+    <div class="values reveal">
+      <div class="value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg><b>Unisex, always</b><p>Made for whoever wears it. No pink aisle, no blue aisle.</p></div>
+      <div class="value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><b>Alcohol-free Mylk</b><p>A hydrating texture that's gentle on skin.</p></div>
+      <div class="value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg><b>Cruelty-free</b><p>Never tested on animals. Made in the USA.</p></div>
+      <div class="value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></svg><b>Free shipping ₹1,999+</b><p>Plus a free croc wallet on orders over ₹7,499.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="news">
+  <div class="wrap news-in reveal">
+    <h2 class="h2">10% off your<br>first order.</h2>
+    <div>
+      <form id="newsForm"><input type="email" required placeholder="Enter your email" aria-label="Email"><button type="submit">Subscribe →</button></form>
+      <small>New drops, restocks and members-only sets. Unsubscribe anytime.</small>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><h5>NOYZ</h5><p style="font-size:14px;line-height:1.7;max-width:300px">Fragrance fueled by feeling, not fantasy. Made in Los Angeles.</p><div class="social"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">YouTube</a></div></div>
+      <div><h5>Shop</h5><ul><li><a href="#">Shop All</a></li><li><a href="#">Bestsellers</a></li><li><a href="#">Mylk de Parfum</a></li><li><a href="#">Discovery Kit</a></li><li><a href="#">Candles</a></li></ul></div>
+      <div><h5>Scents</h5><ul><li><a href="#">Only Human</a></li><li><a href="#">Unmute</a></li><li><a href="#">Detour</a></li><li><a href="#">Loose Ends</a></li><li><a href="#">Rinse Cycle</a></li></ul></div>
+      <div><h5>About</h5><ul><li><a href="#">Our Story</a></li><li><a href="#">Our Impact</a></li><li><a href="#">Affiliates</a></li><li><a href="#">Student Discount</a></li></ul></div>
+      <div><h5>Help</h5><ul><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">FAQ</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="wordmark">NOYZ</div>
+    <div class="legal"><span>© 2026 NOYZ LLC</span><span>Privacy · Terms · Accessibility</span></div>
+  </div>
+</footer>
+
+<nav class="mbar">
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11 12 4l9 7v9H3z"/></svg>Home</a>
+  <a href="#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>Shop</a>
+  <a href="#quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17v.5"/></svg>Quiz</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Bag</a>
+</nav>
+
+<div class="toast" id="toast"><img id="toastImg" alt=""><div><b id="toastTitle">Added to bag</b><div id="toastText" style="opacity:.75;font-size:13px"></div></div></div>
+
+<script>
+const C='https://cdn.shopify.com/s/files/1/0792/5160/3739/files/';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* prices are in Indian rupees, grouped the Indian way: ₹12,699 */
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+
+/* products */
+const P=[
+ {t:'mylk',tag:'Bestseller',n:'Only Human Mylk de Parfum',s:'Gourmand · 150ml',r:'2,481',p:8299,i:'PDP_Mylk_OH.png?v=1795027212',a:'Only_Human_PDP_2.jpg?v=1794539343'},
+ {t:'edp',tag:'Bestseller',n:'Only Human Eau de Parfum',s:'Gourmand · 50ml',r:'5,102',p:7499,i:'Only_Human_PDP_1.png?v=1794539342',a:'Only_Human_PDP_2.jpg?v=1794539343'},
+ {t:'mylk',tag:'New',n:'Unmute Mylk de Parfum',s:'Vanilla · 150ml',r:'655',p:8299,i:'PDP_Mylk_unmute.png?v=1795027212',a:'PDP_Unmute.jpg?v=1794541689'},
+ {t:'edp',tag:'New',n:'Loose Ends Eau de Parfum',s:'Amber · 50ml',r:'318',p:7499,i:'Loose_Ends_PDP_1.png?v=1794538292',a:'Loose_Ends_PDP_2.jpg?v=1794538293'},
+ {t:'mylk',tag:'',n:'Detour Mylk de Parfum',s:'Floral · 150ml',r:'742',p:8299,i:'PDP_Mylk_detour.png?v=1795027212',a:'PDP_Detour.jpg?v=1794541199'},
+ {t:'edp',tag:'',n:'Rinse Cycle Eau de Parfum',s:'Fresh musk · 50ml',r:'1,204',p:7499,i:'rinsecycle__50ml_-1-capalt-_shadow1_---n001_00014__1__1_1.png?v=1790202073',a:'PDP_RinseCycle_02.jpg?v=1794860888'},
+ {t:'gift',tag:'Save 20%',sale:1,n:'Only Human Gift Set',s:'Mylk + Eau de Parfum',r:'964',p:12699,o:16299,i:'PDP_OHGiftSet.png?v=1794961667',a:'Only_Human_PDP_2.jpg?v=1794539343'},
+ {t:'gift',tag:'Save 20%',sale:1,n:'Mini Mylk de Parfum Trio',s:'Vanilla · Floral · Amber',r:'402',p:9499,o:11999,i:'PDP_MiniMylkTrio_CrocBag_1.png?v=1795591735',a:'MYLK_MINI_03.jpg?v=1782860264'},
+ {t:'gift',tag:'Save 35%',sale:1,n:'Loose Ends Holiday Kit',s:'Amber · Gift-ready',r:'129',p:7499,o:11999,i:'PDP_LEKit_1_1.png?v=1791908619',a:'Loose_Ends_PDP_2.jpg?v=1794538293'},
+ {t:'gift',tag:'Save 20%',sale:1,n:'Mini Candle Trio',s:'Amber · Gourmand · Musk',r:'211',p:4799,o:5999,i:'MiniCandleTrio1_1.png?v=1791910877',a:'OHCandle1_1.jpg?v=1791911389'},
+ {t:'edp',tag:'',n:'Detour Eau de Parfum',s:'Floral · 50ml',r:'887',p:7499,i:'PDP_Detour_01.png?v=1794862149',a:'PDP_Detour.jpg?v=1794541199'},
+ {t:'gift',tag:'Try all',n:'The Best Sellers Kit',s:'5 × 5ml vials',r:'1,877',p:5999,i:'PDP_Kit.png?v=1795118975',a:'PDP_Kit_02.jpg?v=1794961604'},
+];
+const heart='<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>';
+/* scent family → card tint, dot colour, notes */
+const FAM={
+ Gourmand:{tint:'#efe5d8',dot:'#a8774f',notes:'Vanilla bean<br>Ambroxan<br>Cedarwood'},
+ Vanilla:{tint:'#f2ead9',dot:'#d4b27a',notes:'Black plum<br>Madagascar vanilla<br>Crisp amber'},
+ Amber:{tint:'#ecdccb',dot:'#b4643a',notes:'Cognac accord<br>Bold amber<br>Black sugar'},
+ Floral:{tint:'#f4e3e4',dot:'#d98d9c',notes:'Gardenia bloom<br>Apple blossom<br>Skin musk'},
+ Fresh:{tint:'#e2ebe5',dot:'#79a892',notes:'Guava<br>Anjou pear<br>Sandalwood'},
+ Set:{tint:'#e8e5ee',dot:'#8c80a8',notes:'Gift-ready<br>Croc pouch<br>Limited edition'}
+};
+const famOf=x=>x.t==='gift'?'Set':x.s.split(' ')[0].replace('Fresh','Fresh');
+/* product → the "Pick a mood" cards it belongs to */
+const moodsOf=x=>{const n=x.n,m=[];
+ if(/Only Human|Unmute/.test(n))m.push('gourmand');
+ if(/Detour/.test(n))m.push('floral');
+ if(/Loose Ends/.test(n))m.push('amber');
+ if(/Rinse Cycle/.test(n))m.push('fresh');
+ if(/Candle/.test(n))m.push('candles');
+ if(/Mylk de Parfum Trio/.test(n))m.push('gourmand','floral','amber');
+ if(/Best Sellers Kit/.test(n))m.push('gourmand','floral','amber','fresh');
+ return m.join(' ')};
+const plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>';
+$('#grid').innerHTML=P.map((x,k)=>{const f=FAM[famOf(x)]||FAM.Set;const fmt=x.t==='mylk'?'Mylk de Parfum':x.t==='edp'?'Eau de Parfum':'Gift Set';
+ const chips=f.notes.split('<br>').map(n=>`<span>${n}</span>`).join('');
+ return `<article class="card" data-t="${x.t}" data-m="${moodsOf(x)}" style="--tint:${f.tint};--dot:${f.dot}">
+  <div class="top"><span class="no">N°${String(k+1).padStart(2,'0')}</span>${x.tag?`<span class="tag ${x.sale?'sale':''}">${x.tag}</span>`:''}</div>
+  <button class="fav" aria-label="Save to wishlist">${heart}</button>
+  <div class="media">
+    <img class="pi" src="${C}${x.i}&width=700" alt="${x.n}" loading="lazy"><img class="alt" src="${C}${x.a}&width=700" alt="" loading="lazy">
+  </div>
+  <div class="body">
+    <span class="family"><i></i>${famOf(x)==='Set'?'Gift set':famOf(x)} · ${fmt}</span>
+    <h4>${x.n.replace(/ (Mylk de Parfum|Eau de Parfum)$/,'')}</h4>
+    <div class="sub2"><span>${x.t==='gift'?x.s:x.s.split('· ')[1]+' · Unisex'}</span><span><b>★ 4.9</b> (${x.r})</span></div>
+    <div class="chips">${chips}</div>
+    <div class="buy${x.o?' sale':''}"><div class="price">${inr(x.p)}${x.o?`<s>${inr(x.o)}</s>`:''}</div><button class="add" data-k="${k}" aria-label="Add ${x.n} to bag">${plus}<span>Add to bag</span></button></div>
+  </div>
+</article>`}).join('');
+/* f: a format tab (all / mylk / edp / gift) or "m:<mood>" from a Pick-a-mood card */
+const showN=f=>{let i=0;const mood=f.startsWith('m:')&&f.slice(2);$$('.card').forEach(c=>{const ok=mood?c.dataset.m.split(' ').includes(mood):(f==='all'||c.dataset.t===f)&&(f!=='all'||i<8);if(f==='all'&&ok)i++;c.classList.toggle('hide',!ok)})};
+showN('all');
+const setTab=t=>{$$('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on')};
+$$('.tab').forEach(t=>t.onclick=()=>{$('.tab.mood')?.remove();setTab(t);showN(t.dataset.f)});
+
+/* Pick-a-mood cards: show the matching scents in Bestsellers, with a removable mood tab */
+$$('.note').forEach(card=>{
+  const m=card.dataset.m,name=card.querySelector('h3').textContent;
+  const n=$$('.card').filter(c=>c.dataset.m.split(' ').includes(m)).length;
+  const num=card.querySelector('.row .mono');if(num.textContent!=='New')num.textContent=String(n).padStart(2,'0');
+  card.setAttribute('aria-label',`Shop ${name} scents (${n})`);
+  card.onclick=e=>{e.preventDefault();
+    let t=$('.tab.mood');if(!t){t=document.createElement('button');t.className='tab mood';$('.tabs').appendChild(t);t.onclick=()=>{t.remove();const all=$('.tab[data-f="all"]');setTab(all);showN('all')}}
+    t.innerHTML=`${name} <span aria-hidden="true">✕</span>`;t.setAttribute('aria-label',`Clear ${name} filter`);
+    setTab(t);showN('m:'+m);
+    $('#shop').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  };
+});
+
+/* bag + toast */
+let bag=0;
+const toast=(title,text,img)=>{$('#toastTitle').textContent=title;$('#toastText').textContent=text||'';const im=$('#toastImg');im.style.display=img?'block':'none';if(img)im.src=img;$('#toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').classList.remove('show'),2600)};
+const addBag=(name,price,img)=>{bag++;$('#count').textContent=bag;toast('Added to bag',`${name} — ${inr(price)}`,img)};
+window.NOYZ={addKit:items=>{if(!items.length)return;bag+=items.length;$('#count').textContent=bag;const t=items.reduce((n,i)=>n+i.price,0);toast('Added to bag',`${items.length} ${items.length>1?'scents':'scent'} — ${inr(t)}`,items[0].img)}};
+document.addEventListener('click',e=>{
+  const a=e.target.closest('.add');if(a){const x=P[a.dataset.k];addBag(x.n,x.p,C+x.i+'&width=120');const sp=a.querySelector('span');if(sp){a.classList.add('done');sp.textContent='Added ✓';setTimeout(()=>{a.classList.remove('done');sp.textContent='Add to bag'},1600)}}
+  const w=e.target.closest('.wish,.fav');if(w){w.classList.toggle('on');toast(w.classList.contains('on')?'Saved to wishlist':'Removed from wishlist')}
+});
+
+/* header border */
+addEventListener('scroll',()=>$('#header').classList.toggle('scrolled',scrollY>10),{passive:true});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* scent library */
+const S=[
+ {n:'Only Human',nt:'Vanilla bean · Ambroxan · Cedarwood',f:'Gourmand',p:'From ₹3,699',i:'Only_Human_PDP_2.jpg?v=1794539343'},
+ {n:'Unmute',nt:'Black plum · Madagascar vanilla · Crisp amber',f:'Vanilla',p:'From ₹3,999',i:'PDP_Unmute.jpg?v=1794541689'},
+ {n:'Detour',nt:'Gardenia bloom · Apple blossom · Skin musk',f:'Floral',p:'From ₹3,699',i:'PDP_Detour.jpg?v=1794541199'},
+ {n:'Loose Ends',nt:'Cognac accord · Bold amber · Black sugar',f:'Amber',p:'From ₹3,699',i:'Loose_Ends_PDP_2.jpg?v=1794538293'},
+ {n:'Rinse Cycle',nt:'Guava · Anjou pear · Musk flower · Sandalwood',f:'Fresh',p:'From ₹3,699',i:'PDP_RinseCycle_02.jpg?v=1794860888'},
+];
+$('#scents').innerHTML=S.map((s,k)=>`<a href="#" class="scent${k?'':' on'}" data-k="${k}"><span class="n">0${k+1}</span><h3>${s.n}</h3><span class="nt">${s.nt}</span><span class="fam">${s.f}</span></a>`).join('');
+$('#preview').insertAdjacentHTML('afterbegin',S.map((s,k)=>`<img src="${C}${s.i}&width=900" alt="${s.n} notes" class="${k?'':'on'}" loading="lazy">`).join(''));
+$$('.scent').forEach(el=>el.addEventListener('mouseenter',()=>{const k=+el.dataset.k;$$('.scent').forEach(x=>x.classList.toggle('on',x===el));$$('#preview img').forEach((im,j)=>im.classList.toggle('on',j===k));$('#pvName').textContent=S[k].n;$('#pvPrice').textContent=S[k].p}));
+
+/* quiz */
+const Q=[
+ {q:'Pick your perfect Sunday.',o:[['A','Slow coffee in bed','g'],['B','Farmers market stroll','f'],['C','Fireplace & a record','a'],['D','Fresh sheets, open window','r']]},
+ {q:'How loud should your scent be?',o:[['A','Only if they lean in','g'],['B','Noticed, not announced','f'],['C','Turn heads','a'],['D','Barely-there clean','r']]},
+ {q:'Which word feels most like you?',o:[['A','Cozy','g'],['B','Romantic','f'],['C','Mysterious','a'],['D','Easygoing','r']]}
+];
+const R={g:['Only Human','Skin-hugging gourmand — vanilla bean, ambroxan and cedar. Like your skin, but better.','Only_Human_PDP_1.png?v=1794539342',7499],f:['Detour','Gardenia, apple blossom and skin musk — a floral that takes the scenic route.','PDP_Detour_01.png?v=1794862149',7499],a:['Loose Ends','Cognac, bold amber and black sugar for the after-hours you.','Loose_Ends_PDP_1.png?v=1794538292',7499],r:['Rinse Cycle','Guava, pear and sandalwood — clean laundry and an open window.','rinsecycle__50ml_-1-capalt-_shadow1_---n001_00014__1__1_1.png?v=1790202073',7499]};
+let step=0,ans=[];const qb=$('#quizBox');
+function renderQ(){
+  if(step===Q.length){const t={};ans.forEach(a=>t[a]=(t[a]||0)+1);const k=Object.keys(t).sort((a,b)=>t[b]-t[a])[0],r=R[k];
+    qb.innerHTML=`<div class="q-top"><span>Your match</span><span>100%</span></div><div class="q-bar"><i style="width:100%"></i></div>
+    <div class="q-res"><img src="${C}${r[2]}&width=400" alt="${r[0]}"><div><span class="mono" style="color:var(--grey)">We think you'll love</span><h3>${r[0]}</h3><p>${r[1]}</p><div class="btns"><button class="btn btn-dark" id="qAdd">Add to bag — ${inr(r[3])}</button><button class="btn btn-line" id="qRe">Retake</button></div></div></div>`;
+    $('#qAdd').onclick=()=>addBag(r[0]+' Eau de Parfum',r[3],C+r[2]+'&width=120');
+    $('#qRe').onclick=()=>{step=0;ans=[];renderQ()};return}
+  const s=Q[step];
+  qb.innerHTML=`<div class="q-top"><span>Question ${step+1} / ${Q.length}</span><span>${Math.round(step/Q.length*100)}%</span></div><div class="q-bar"><i style="width:${(step+1)/Q.length*100}%"></i></div><h3 class="q-q">${s.q}</h3><div class="opts">${s.o.map(o=>`<button class="opt" data-k="${o[2]}"><small>${o[0]}</small>${o[1]}</button>`).join('')}</div>`;
+  $$('.opt').forEach(b=>b.onclick=()=>{ans.push(b.dataset.k);step++;renderQ()});
+}
+renderQ();
+
+/* newsletter */
+$('#newsForm').addEventListener('submit',e=>{e.preventDefault();e.target.reset();toast('You\'re on the list','Check your inbox for 10% off.')});
+</script>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

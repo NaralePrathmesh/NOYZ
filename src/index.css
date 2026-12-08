@@ -1,0 +1,32 @@
+/*
+ * Tailwind without preflight: the rest of the NOYZ page keeps its own reset (in the "page" layer,
+ * declared in index.html), and Tailwind's utilities sit above it so the hero's classes always win.
+ */
+@layer theme, base, page, forge-base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* The slice of preflight the hero relies on (border utilities need a solid style), scoped to it */
+@layer forge-base {
+  [data-slot='forge'] *,
+  [data-slot='forge'] ::before,
+  [data-slot='forge'] ::after {
+    box-sizing: border-box;
+    border: 0 solid;
+    margin: 0;
+    padding: 0;
+  }
+  [data-slot='forge'] img {
+    display: block;
+    max-width: 100%;
+  }
+  [data-slot='forge'] button,
+  [data-slot='forge'] input {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+  }
+  [data-slot='forge'] ul {
+    list-style: none;
+  }
+}
